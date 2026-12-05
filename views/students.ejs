@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<h1>Registered Students</h1>
+<% if (flash === 'deleted') { %><div class="alert alert-ok">Student deleted.</div><% } %>
+<form method="GET" action="/students" class="search">
+  <input type="search" name="q" value="<%= q %>" placeholder="Search name, email or course">
+  <button class="btn" type="submit">Search</button>
+</form>
+<% if (students.length === 0) { %>
+  <p>No students found.</p>
+<% } else { %>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Course</th><th></th></tr></thead>
+  <tbody>
+  <% students.forEach(s => { %>
+    <tr>
+      <td><%= s.name %></td><td><%= s.email %></td><td><%= s.course %></td>
+      <td><a href="/students/<%= s.id %>">View</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

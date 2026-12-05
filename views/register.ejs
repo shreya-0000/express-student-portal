@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<h1>Student Registration</h1>
+<% if (Object.keys(errors).length) { %>
+  <div class="alert alert-error">Please fix the <%= Object.keys(errors).length %> error(s) below.</div>
+<% } %>
+<form method="POST" action="/students/register" novalidate class="card">
+  <label>Full name
+    <input type="text" name="name" value="<%= values.name || '' %>">
+    <% if (errors.name) { %><span class="err"><%= errors.name %></span><% } %>
+  </label>
+  <label>Email
+    <input type="email" name="email" value="<%= values.email || '' %>">
+    <% if (errors.email) { %><span class="err"><%= errors.email %></span><% } %>
+  </label>
+  <label>Age
+    <input type="number" name="age" value="<%= values.age || '' %>">
+    <% if (errors.age) { %><span class="err"><%= errors.age %></span><% } %>
+  </label>
+  <label>Mobile number
+    <input type="text" name="phone" value="<%= values.phone || '' %>" placeholder="10 digits">
+    <% if (errors.phone) { %><span class="err"><%= errors.phone %></span><% } %>
+  </label>
+  <label>Course
+    <select name="course">
+      <option value="">-- Select --</option>
+      <% courses.forEach(c => { %>
+        <option value="<%= c %>" <%= values.course === c ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+    <% if (errors.course) { %><span class="err"><%= errors.course %></span><% } %>
+  </label>
+  <label class="check">
+    <input type="checkbox" name="terms" <%= values.terms ? 'checked' : '' %>> I accept the terms
+  </label>
+  <% if (errors.terms) { %><span class="err"><%= errors.terms %></span><% } %>
+  <button class="btn" type="submit">Submit</button>
+</form>
+<%- include('partials/footer') %>

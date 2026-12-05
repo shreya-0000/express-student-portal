@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Student Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Student Portal</a>
+  <nav>
+    <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+    <a href="/students/register" class="<%= currentPath === '/students/register' ? 'active' : '' %>">Register</a>
+    <a href="/students" class="<%= currentPath === '/students' ? 'active' : '' %>">Students</a>
+    <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+  </nav>
+</header>
+<main class="container">

@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<% if (flash === 'registered') { %><div class="alert alert-ok">Registration successful!</div><% } %>
+<h1><%= student.name %></h1>
+<dl class="card details">
+  <dt>Email</dt><dd><%= student.email %></dd>
+  <dt>Age</dt><dd><%= student.age %></dd>
+  <dt>Mobile</dt><dd><%= student.phone %></dd>
+  <dt>Course</dt><dd><%= student.course %></dd>
+  <dt>Registered</dt><dd><%= new Date(student.createdAt).toLocaleString() %></dd>
+</dl>
+<form method="POST" action="/students/<%= student.id %>/delete" data-confirm="Delete this student?">
+  <button class="btn btn-danger" type="submit">Delete</button>
+  <a class="btn btn-ghost" href="/students">Back</a>
+</form>
+<%- include('partials/footer') %>
