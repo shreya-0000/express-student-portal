@@ -5,40 +5,27 @@ Demonstrates: routing, middleware, static files, form processing, server-side va
 ## Run locally
 ```bash
 npm install
-npm start          # http://localhost:3000
+npm start
 ```
+
+Open: http://localhost:3000
 
 ## Structure
-```
-server.js                  app setup, global middleware, mounting routers
-middleware/logger.js       custom request logger
-middleware/errorHandler.js 404 + central error handler
-routes/pages.js            /, /about, /health, /crash
-routes/students.js         form routes (GET/POST), router.param, search
-routes/api.js              JSON REST API
-validators/                express-validator rules
-models/store.js            JSON-file data store
-views/ public/             EJS templates, CSS, JS
-```
-
-## Routes
-| Method | Path | Purpose |
-|---|---|---|
-| GET | / , /about | pages |
-| GET/POST | /students/register | show form / validate & save |
-| GET | /students?q= | list & search |
-| GET | /students/:id | detail |
-| POST | /students/:id/delete | delete |
-| GET/POST | /api/students | JSON list / create (422 on invalid) |
-| GET/DELETE | /api/students/:id | JSON detail / delete |
-| GET | /health | health check |
+- `server.js` – App setup and middleware
+- `middleware/logger.js` – Custom request logger
+- `middleware/errorHandler.js` – Error handling
+- `routes/pages.js` – Page routes
+- `routes/students.js` – Stude-nt registration routes
+- `routes/api.js` – JSON REST API
+- `validators/` – Validation rules
+- `models/store.js` – Data storage
+- `views/` and `public/` – EJS templates, CSS and JavaScript
 
 ## Deploy on Render
-1. Push this folder to a GitHub repo.
-2. Render dashboard -> New -> Web Service -> connect the repo.
-3. Build command `npm install`, start command `npm start` (or use the included `render.yaml` Blueprint).
-4. Set env `NODE_ENV=production`. Render supplies `PORT` automatically.
-5. Open the generated `https://<name>.onrender.com` URL.
-
-Railway: New Project -> Deploy from GitHub; it detects `npm start`. 
-Note: free tiers have an ephemeral filesystem, so JSON data resets on redeploy; use MongoDB Atlas / PostgreSQL for persistence.
+1. Push the project to GitHub.
+2. Open Render dashboard.
+3. Select New → Web Service.
+4. Connect your GitHub repository.
+5. Build command: `npm install`
+6. Start command: `npm start`
+7. Deploy your application.
